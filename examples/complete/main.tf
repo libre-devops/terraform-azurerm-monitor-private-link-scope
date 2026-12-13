@@ -30,14 +30,14 @@ module "tags" {
 
 module "rg" {
   source  = "libre-devops/rg/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_groups = [{ name = local.rg_name, location = local.location, tags = module.tags.tags }]
 }
 
 module "network" {
   source  = "libre-devops/network/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -55,7 +55,7 @@ module "network" {
 
 module "log_analytics" {
   source  = "libre-devops/log-analytics-workspace/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -68,7 +68,7 @@ module "log_analytics" {
 
 module "app_insights" {
   source  = "libre-devops/application-insights/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -134,7 +134,7 @@ module "ampls" {
 # The five privatelink monitor zones, all linked to the vnet.
 module "private_dns" {
   source  = "libre-devops/private-dns-zone/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   tags              = module.tags.tags
@@ -152,7 +152,7 @@ module "private_dns" {
 # service; the zone group carries all five zones.
 module "private_endpoint" {
   source  = "libre-devops/private-endpoint/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
